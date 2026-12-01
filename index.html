@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio website">
+  <title>Your Name | Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020; --panel: #121a2e; --text: #edf2ff; --muted: #a7b2cc;
+      --accent: #7c9cff; --accent2: #63e6be; --line: rgba(255,255,255,.1);
+      --shadow: 0 18px 50px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      background: radial-gradient(circle at 85% 8%, #1b2a52 0, transparent 28%), var(--bg);
+      color: var(--text); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 90%); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px);
+      background: rgba(11,16,32,.8); border-bottom: 1px solid var(--line); }
+    nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { font-weight: 850; letter-spacing: -.04em; font-size: 1.25rem; }
+    .logo span { color: var(--accent2); }
+    .navlinks { display: flex; align-items: center; gap: 22px; color: var(--muted); font-size: .92rem; }
+    .navlinks a:hover { color: var(--text); }
+    .menu { display: none; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 10px; padding: 8px 12px; }
+    .hero { min-height: 78vh; display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 50px; padding: 75px 0; }
+    .eyebrow { color: var(--accent2); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .78rem; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.7rem); line-height: 1.02; letter-spacing: -.065em; margin: 15px 0 22px; }
+    h1 span { color: var(--accent); }
+    .lead { color: var(--muted); font-size: 1.12rem; max-width: 620px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; padding: 12px 19px; border-radius: 12px;
+      font-weight: 750; border: 1px solid var(--line); transition: .2s; cursor: pointer; }
+    .btn.primary { background: var(--accent); color: #081020; border-color: var(--accent); }
+    .btn:hover { transform: translateY(-3px); }
+    .profile-card { background: linear-gradient(145deg, rgba(124,156,255,.2), rgba(99,230,190,.08));
+      border: 1px solid var(--line); border-radius: 28px; padding: 28px; box-shadow: var(--shadow); }
+    .avatar { width: 150px; height: 150px; border-radius: 50%; margin: 8px auto 22px; display: grid; place-items: center;
+      font-size: 3rem; font-weight: 900; color: #0b1020; background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+    .profile-card h2 { text-align: center; margin: 0; font-size: 1.35rem; }
+    .profile-card p { text-align: center; color: var(--muted); margin: 5px 0 20px; }
+    .quickfacts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .fact { background: rgba(11,16,32,.45); border: 1px solid var(--line); padding: 12px; border-radius: 13px; }
+    .fact strong { display: block; font-size: 1.05rem; }
+    .fact small { color: var(--muted); }
+    section { padding: 75px 0; }
+    .section-head { margin-bottom: 28px; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.045em; margin: 5px 0; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .about-grid, .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 25px; }
+    .panel p { color: var(--muted); margin-bottom: 0; }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .tag { border: 1px solid rgba(124,156,255,.3); background: rgba(124,156,255,.1); color: #dce5ff; padding: 7px 12px; border-radius: 99px; font-size: .9rem; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .project { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 22px; transition: .2s; }
+    .project:hover { transform: translateY(-5px); border-color: rgba(124,156,255,.5); }
+    .project-icon { width: 45px; height: 45px; display: grid; place-items: center; border-radius: 13px; background: rgba(99,230,190,.12); font-size: 1.4rem; }
+    .project h3 { margin: 17px 0 7px; }
+    .project p { color: var(--muted); font-size: .95rem; }
+    .project a { color: var(--accent2); font-weight: 700; font-size: .9rem; }
+    .timeline { border-left: 2px solid rgba(124,156,255,.4); padding-left: 22px; }
+    .timeline-item { position: relative; margin: 0 0 25px; }
+    .timeline-item::before { content: ""; position: absolute; left: -29px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent2); }
+    .timeline-item h3 { margin: 0; }
+    .timeline-item small { color: var(--accent2); }
+    .timeline-item p { color: var(--muted); margin: 5px 0 0; }
+    .contact-link { display: block; padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--muted); overflow-wrap: anywhere; }
+    .contact-link strong { color: var(--text); display: block; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); text-align: center; font-size: .9rem; }
+    .top { position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px; border: 0; border-radius: 50%;
+      background: var(--accent); color: #081020; font-size: 1.2rem; cursor: pointer; display: none; }
+    .top.show { display: block; }
+    @media (max-width: 760px) {
+      .hero, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero { min-height: auto; padding: 65px 0; gap: 30px; }
+      .cards { grid-template-columns: 1fr; }
+      .menu { display: block; }
+      .navlinks { display: none; position: absolute; top: 70px; left: 0; right: 0; padding: 20px 5%; background: #10182b; flex-direction: column; align-items: flex-start; border-bottom: 1px solid var(--line); }
+      .navlinks.open { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="logo" href="#home">PORT<span>FOLIO.</span></a>
+      <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+      <div class="navlinks" id="navLinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+        <a href="#experience">Experience</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container hero" id="home">
+      <div>
+        <div class="eyebrow">Hello, welcome to my portfolio</div>
+        <h1>I'm <span>Your Name</span>.<br> I build for the web.</h1>
+        <p class="lead">I'm a [Your role / profession] who enjoys creating useful, clean and engaging digital experiences. Replace this introduction with a short description about yourself.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my work ↗</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <aside class="profile-card">
+        <div class="avatar" id="avatar">YN</div>
+        <h2>Your Name</h2>
+        <p>[Your title or specialisation]</p>
+        <div class="quickfacts">
+          <div class="fact"><strong>[City]</strong><small>Based in</small></div>
+          <div class="fact"><strong>[Student / Pro]</strong><small>Current status</small></div>
+        </div>
+      </aside>
+    </div>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">A little about me</div><h2>About me</h2><p>Get to know the person behind the work.</p></div>
+        <div class="about-grid">
+          <div class="panel"><h3>My story</h3><p>Write 3–5 sentences about yourself, your interests, what you are learning or doing, and the kind of opportunities you are looking for.</p></div>
+          <div class="panel"><h3>Education</h3><p><strong>[Course / Degree]</strong><br>[College / School name]<br>[Year or expected graduation]</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">What I work with</div><h2>Skills</h2><p>Replace these sample tags with your real skills.</p></div>
+        <div class="panel">
+          <div class="skills">
+            <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+            <span class="tag">Responsive Design</span><span class="tag">Problem Solving</span><span class="tag">Communication</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Selected work</div><h2>My projects</h2><p>Add your best projects and links here.</p></div>
+        <div class="cards">
+          <article class="project"><div class="project-icon">✦</div><h3>[Project One]</h3><p>Briefly explain what you created, which tools you used and what problem it solves.</p><a href="#" class="project-link">Add project link ↗</a></article>
+          <article class="project"><div class="project-icon">⌘</div><h3>[Project Two]</h3><p>Briefly explain what you created, which tools you used and what problem it solves.</p><a href="#" class="project-link">Add project link ↗</a></article>
+          <article class="project"><div class="project-icon">◈</div><h3>[Project Three]</h3><p>Briefly explain what you created, which tools you used and what problem it solves.</p><a href="#" class="project-link">Add project link ↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">My journey</div><h2>Experience & achievements</h2><p>Include internships, certifications, volunteering or milestones.</p></div>
+        <div class="panel timeline">
+          <div class="timeline-item"><small>[Year – Present]</small><h3>[Role / Course / Achievement]</h3><p>[Organisation or institution] — Add a short description of what you did or learned.</p></div>
+          <div class="timeline-item"><small>[Year]</small><h3>[Certification / Milestone]</h3><p>[Issuer or organisation] — Add details here.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Let's connect</div><h2>Contact me</h2><p>I'm open to opportunities, collaborations and conversations.</p></div>
+        <div class="contact-grid">
+          <div class="panel"><h3>Have a project in mind?</h3><p>Send me a message and let's discuss how we can work together.</p><div class="actions"><a class="btn primary" id="emailButton" href="mailto:your.email@example.com">Email me ↗</a></div></div>
+          <div class="panel">
+            <a class="contact-link" href="mailto:your.email@example.com"><strong>Email</strong>your.email@example.com</a>
+            <a class="contact-link" href="#" target="_blank" rel="noopener"><strong>GitHub</strong> Add your GitHub profile URL</a>
+            <a class="contact-link" href="#" target="_blank" rel="noopener"><strong>LinkedIn</strong> Add your LinkedIn profile URL</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container">© <span id="year"></span> Your Name. Made with care.</div></footer>
+  <button class="top" id="topBtn" aria-label="Back to top">↑</button>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const topBtn = document.getElementById('topBtn');
+    window.addEventListener('scroll', () => topBtn.classList.toggle('show', window.scrollY > 450));
+    topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Change the initials below after replacing "Your Name" in the page.
+    // Example: document.getElementById('avatar').textContent = 'JD';
+    document.querySelectorAll('.project-link').forEach(link => {
+      link.addEventListener('click', event => {
+        if (link.getAttribute('href') === '#') {
+          event.preventDefault();
+          alert('Replace this # with your actual project URL.');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
